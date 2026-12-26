@@ -1,5 +1,7 @@
 /* eslint-disable global-require */
 import { act, waitFor } from "@testing-library/react";
+// Loads the app before the test's clock starts; on a busy runner that alone can take seconds.
+import "../../containers/App";
 
 const mockInit = jest.fn();
 jest.mock("@contentstack/app-sdk", () => ({
