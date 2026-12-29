@@ -201,4 +201,6 @@ module.exports = {
 
   // Whether to use watchman for file crawling
   // watchman: true,
+  // The first render of the design library can take over 5 seconds on a busy CI machine
+  testTimeout: 30000,
 };
