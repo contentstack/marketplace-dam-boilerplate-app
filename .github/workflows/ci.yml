@@ -46,3 +46,24 @@ jobs:
       - run: npm run test:coverage
       # the build script sets CI=false, as the deploy does
       - run: npm run build
+
+  rte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ui/rte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            ui/package-lock.json
+            ui/rte/package-lock.json
+      # the plugin also uses packages of ui/, as in build.sh
+      - run: npm ci
+        working-directory: ui
+      - run: npm ci
+      - run: npm run build
