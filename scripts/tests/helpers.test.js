@@ -264,3 +264,28 @@ describe("buildContentTypeSchema", () => {
     );
   });
 });
+
+describe("makeApiCall", () => {
+  test("a failed request is reported without the login it was sent with", async () => {
+    const said = jest.spyOn(console, "info").mockImplementation(() => {});
+    axios.mockRejectedValue(
+      Object.assign(new Error("Request failed"), {
+        config: { headers: { authtoken: "the-login" } },
+        response: { status: 422, data: { error_message: "Title is not unique" } },
+      }),
+    );
+
+    await expect(
+      helpers.makeApiCall({
+        url: "https://api.example.test/v3/x",
+        method: "POST",
+        headers: { authtoken: "the-login" },
+      }),
+    ).rejects.toEqual({ error_message: "Title is not unique" });
+
+    const output = JSON.stringify(said.mock.calls);
+    expect(output).toContain("Title is not unique");
+    expect(output).toContain("422");
+    expect(output).not.toContain("the-login");
+  });
+});
