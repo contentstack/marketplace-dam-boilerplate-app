@@ -39,7 +39,7 @@ module.exports = {
   // Indicates which provider should be used to instrument code for coverage
   coverageProvider: "v8",
   // ratchet target 90 — MKT-20047 (measured floor: lines 80.3, branches 40.8)
-  coverageThreshold: { global: { lines: 80, branches: 40 } },
+  coverageThreshold: { global: { lines: 85, branches: 41 } },
 
   // A list of reporter names that Jest uses when writing coverage reports
   // coverageReporters: [
