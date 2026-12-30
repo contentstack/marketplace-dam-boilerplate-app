@@ -27,7 +27,13 @@ const makeApiCall = async ({
 
     return res?.data;
   } catch (error) {
-    if (printError) console.info(JSON.stringify(error));
+    // Never the whole error: it holds the request, with the login in its headers
+    if (printError)
+      console.info(
+        `${method} ${url} failed:`,
+        error.response?.status || error.code || "",
+        error.response?.data?.error_message || error.message
+      );
     throw error.response?.data || error.message || error;
   }
 };
